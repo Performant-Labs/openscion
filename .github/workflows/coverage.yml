@@ -324,7 +324,6 @@ jobs:
 
         with:
           name: coverage-postgres
-          retention-days: 3
           path: target/coverage/*.profraw
           if-no-files-found: error
       - name: the measure's log, even on failure
@@ -332,7 +331,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: measure-log
-          retention-days: 3
           path: measure.log
           if-no-files-found: ignore
       - name: the watcher's process samples, always
@@ -340,7 +338,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: watcher-postgres
-          retention-days: 3
           path: watcher.log
           if-no-files-found: ignore
   gate:
@@ -499,7 +496,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: gate-report
-          retention-days: 3
           path: |
             target/coverage/report-summary.txt
             target/coverage/report-stderr.txt
